@@ -14,6 +14,12 @@
 - وضع ليلي (Dark mode).
 - صور المنتجات مخزنة في Supabase Storage.
 
+## لقطات من التطبيق
+
+| المنتجات | تفاصيل المنتج | الدردشة |
+|---|---|---|
+| ![المنتجات](https://eqmscgevwqolgciwfhsh.supabase.co/storage/v1/object/public/product-images/media-generation-mobile-app-screenshot-mockup-a-0-40fdffce-d7fc-4417-99d4-c0abd493c091.webp) | ![تفاصيل المنتج](https://eqmscgevwqolgciwfhsh.supabase.co/storage/v1/object/public/product-images/media-generation-mobile-app-screenshot-mockup-a-0-f67f724c-b9e0-4f41-a393-378eef25a86d.webp) | ![الدردشة](https://eqmscgevwqolgciwfhsh.supabase.co/storage/v1/object/public/product-images/media-generation-mobile-app-screenshot-mockup-a-0-47e90b86-45c9-4b41-92d7-56145728dff0.webp) |
+
 ## البنية
 
 ```
@@ -31,12 +37,14 @@ lib/
 
 ## التشغيل
 
+انسخ `config.example.json` إلى `config.json` وحط فيه رابط مشروع Supabase والمفتاح الـ Publishable، وبعدين:
+
 ```bash
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=config.json
 ```
 
-يحتاج المشروع ملف `android/app/google-services.json` من Firebase، ومفتاح Supabase Publishable في `lib/main.dart`.
+ملف `config.json` محلي ومو مرفوع على GitHub (موجود في `.gitignore`) حتى ما تنكشف المفاتيح. يحتاج المشروع كمان ملف `android/app/google-services.json` من Firebase.
 
 ## الاختبارات
 

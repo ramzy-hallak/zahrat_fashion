@@ -20,11 +20,11 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await GoogleSignIn.instance.initialize();
 
-  await Supabase.initialize(
-    url: 'https://eqmscgevwqolgciwfhsh.supabase.co',
-    // TODO(رمزي): حط هون الـ Publishable key من Supabase > Project Settings > API Keys
-    publishableKey: 'sb_publishable_UkvuYkB0mQnHQH1yQ88aBg_7GwghEmf',
-  );
+  // المفاتيح بتجي من config.json المحلي (مو مرفوع على GitHub):
+  // flutter run --dart-define-from-file=config.json
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseKey);
 
   setupServiceLocator();
 
