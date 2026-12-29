@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "zahrat_fashion",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "SM G990E"
+        },
+        {
+            "name": "zahrat_fashion (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "zahrat_fashion (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

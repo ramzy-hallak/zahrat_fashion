@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "949592578110",
+    "project_id": "zahrat-fashion",
+    "storage_bucket": "zahrat-fashion.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:949592578110:android:d6b5a5b12ae8a47572996f",
+        "android_client_info": {
+          "package_name": "zahrat_fashion.example.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "949592578110-h6dvr973fjd8vlhjec4s3ut0ttnn730q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpWEuvX5eLP_9Kbp8pvTYc5uS6ssAtQQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "949592578110-h6dvr973fjd8vlhjec4s3ut0ttnn730q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
