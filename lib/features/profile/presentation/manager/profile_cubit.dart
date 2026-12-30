@@ -17,7 +17,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> getProfiles() async {
-    emit(ProfilesLoading());
+    // عند الريفريش منخلي القائمة ظاهرة بدل شاشة تحميل
+    if (state is! ProfilesSuccess) emit(ProfilesLoading());
     final result = await profileRepo.getProfiles();
     result.fold(
       (failure) => emit(ProfileFailure(failure.errMessage)),

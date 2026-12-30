@@ -10,10 +10,12 @@ class ChatCubit extends Cubit<ChatState> {
 
   StreamSubscription<List<MessageEntity>>? _subscription;
 
-  void listenToMessages(String myId, String otherId) {
+  void listenToMessages(String myId, String otherId, {int? productId}) {
     emit(ChatLoading());
     _subscription?.cancel();
-    _subscription = chatRepo.streamMessages(myId, otherId).listen(
+    _subscription = chatRepo
+        .streamMessages(myId, otherId, productId: productId)
+        .listen(
       (messages) => emit(ChatSuccess(messages)),
       onError: (e) => emit(ChatFailure(e.toString())),
     );
@@ -23,11 +25,13 @@ class ChatCubit extends Cubit<ChatState> {
     required String senderId,
     required String receiverId,
     required String content,
+    int? productId,
   }) async {
     final result = await chatRepo.sendMessage(
       senderId: senderId,
       receiverId: receiverId,
       content: content,
+      productId: productId,
     );
     result.fold((failure) => emit(ChatFailure(failure.errMessage)), (_) {});
   }

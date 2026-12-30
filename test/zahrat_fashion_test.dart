@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -6,6 +8,7 @@ import 'package:zahrat_fashion/core/localization/locale_cubit.dart';
 import 'package:zahrat_fashion/core/theme/theme_cubit.dart';
 import 'package:zahrat_fashion/features/products/domain/entities/product_entity.dart';
 import 'package:zahrat_fashion/features/products/domain/repos/products_repo.dart';
+import 'package:zahrat_fashion/features/products/presentation/manager/favorites_cubit.dart';
 import 'package:zahrat_fashion/features/products/presentation/manager/products_cubit.dart';
 import 'package:zahrat_fashion/features/profile/domain/entities/profile_entity.dart';
 
@@ -21,6 +24,48 @@ class _FakeProductsRepo implements ProductsRepo {
       ),
     ]);
   }
+
+  @override
+  Future<Either<Failure, Unit>> addProduct(ProductEntity product) async =>
+      const Right(unit);
+
+  @override
+  Future<Either<Failure, Unit>> updateProduct(ProductEntity product) async =>
+      const Right(unit);
+
+  @override
+  Future<Either<Failure, Unit>> deleteProduct(int id) async =>
+      const Right(unit);
+
+  @override
+  Future<Either<Failure, String>> uploadProductImage(File image) async =>
+      const Right('https://example.com/product.jpg');
+
+  @override
+  Future<List<ProductEntity>> getCachedProducts() async => [];
+
+  @override
+  Future<Set<int>> getCachedFavoriteIds(String userId) async => {};
+
+  final Set<int> _favorites = {};
+
+  @override
+  Future<Either<Failure, Set<int>>> getFavoriteIds(String userId) async =>
+      Right({..._favorites});
+
+  @override
+  Future<Either<Failure, Unit>> toggleFavorite({
+    required String userId,
+    required int productId,
+    required bool isFavorite,
+  }) async {
+    if (isFavorite) {
+      _favorites.remove(productId);
+    } else {
+      _favorites.add(productId);
+    }
+    return const Right(unit);
+  }
 }
 
 void main() {
@@ -31,6 +76,15 @@ void main() {
     final state = cubit.state as ProductsSuccess;
     expect(state.products.length, 1);
     expect(state.products.first.name, 'فستان سهرة');
+    await cubit.close();
+  });
+
+  test('FavoritesCubit بيضيف وبيشيل من المفضلة', () async {
+    final cubit = FavoritesCubit(_FakeProductsRepo());
+    await cubit.toggleFavorite('user-1', 1);
+    expect(cubit.state.isFavorite(1), isTrue);
+    await cubit.toggleFavorite('user-1', 1);
+    expect(cubit.state.isFavorite(1), isFalse);
     await cubit.close();
   });
 

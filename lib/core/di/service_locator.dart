@@ -7,12 +7,15 @@ import '../../features/auth/presentation/manager/auth_cubit.dart';
 import '../../features/chat/data/repos/chat_repo_impl.dart';
 import '../../features/chat/domain/repos/chat_repo.dart';
 import '../../features/chat/presentation/manager/chat_cubit.dart';
+import '../../features/chat/presentation/manager/notifications_cubit.dart';
 import '../../features/products/data/repos/products_repo_impl.dart';
 import '../../features/products/domain/repos/products_repo.dart';
+import '../../features/products/presentation/manager/favorites_cubit.dart';
 import '../../features/products/presentation/manager/products_cubit.dart';
 import '../../features/profile/data/repos/profile_repo_impl.dart';
 import '../../features/profile/domain/repos/profile_repo.dart';
 import '../../features/profile/presentation/manager/profile_cubit.dart';
+import '../notifications/notification_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -34,7 +37,11 @@ void setupServiceLocator() {
   );
 
   getIt.registerFactory<AuthCubit>(
-    () => AuthCubit(getIt<AuthRepo>(), getIt<ProfileRepo>()),
+    () => AuthCubit(
+      getIt<AuthRepo>(),
+      getIt<ProfileRepo>(),
+      getIt<NotificationService>(),
+    ),
   );
   getIt.registerFactory<ProductsCubit>(
     () => ProductsCubit(getIt<ProductsRepo>()),
@@ -43,4 +50,13 @@ void setupServiceLocator() {
     () => ProfileCubit(getIt<ProfileRepo>()),
   );
   getIt.registerFactory<ChatCubit>(() => ChatCubit(getIt<ChatRepo>()));
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<ChatRepo>()),
+  );
+  getIt.registerFactory<FavoritesCubit>(
+    () => FavoritesCubit(getIt<ProductsRepo>()),
+  );
+  getIt.registerLazySingleton<NotificationService>(
+    () => NotificationService(getIt<SupabaseClient>()),
+  );
 }

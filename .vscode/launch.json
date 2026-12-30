@@ -5,7 +5,8 @@
             "name": "zahrat_fashion",
             "request": "launch",
             "type": "dart",
-            "deviceId": "SM G990E"
+            "deviceId": "SM G990E",
+            "args": ["--dart-define-from-file=config.json"]
         },
         {
             "name": "zahrat_fashion (profile mode)",
